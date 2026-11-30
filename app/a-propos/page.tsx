@@ -82,7 +82,7 @@ export default function AProposPage() {
               <div className="bg-slate-900 text-white p-6 rounded-none space-y-2 shadow-xs border border-slate-800">
                 <span className="text-3xl sm:text-4xl font-black text-brand-400">6</span>
                 <h3 className="font-bold text-sm">{t.aboutPage.statsTypes}</h3>
-                <p className="text-xs text-slate-400">Hôtels, Appartements, Studios, Villas, Résidences, Auberges.</p>
+                <p className="text-xs text-slate-400">{t.aboutPage.statsTypesList}</p>
               </div>
 
               <div className="bg-brand-500 text-white p-6 rounded-none space-y-2 shadow-xs border border-brand-600">
@@ -94,13 +94,13 @@ export default function AProposPage() {
               <div className="bg-white p-6 rounded-none space-y-2 border border-slate-300 shadow-xs">
                 <span className="text-3xl sm:text-4xl font-black text-slate-900">24/7</span>
                 <h3 className="font-bold text-sm text-slate-900">{t.aboutPage.statsSupport}</h3>
-                <p className="text-xs text-slate-500">Support téléphonique et WhatsApp.</p>
+                <p className="text-xs text-slate-500">{t.aboutPage.statsSupportDesc}</p>
               </div>
 
               <div className="bg-slate-100 p-6 rounded-none space-y-2 border border-slate-300">
                 <span className="text-3xl sm:text-4xl font-black text-slate-900">0 FCFA</span>
                 <h3 className="font-bold text-sm text-slate-900">{t.aboutPage.statsNoFees}</h3>
-                <p className="text-xs text-slate-500">Tarification transparente.</p>
+                <p className="text-xs text-slate-500">{t.aboutPage.statsNoFeesDesc}</p>
               </div>
             </div>
 
