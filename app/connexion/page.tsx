@@ -42,7 +42,7 @@ export default function ConnexionPage() {
       if (isAdminUser && isValidAdminPassword) {
         setStatusMsg({
           type: 'success',
-          text: 'Connexion Administrateur réussie ! Redirection vers le Tableau de Bord Admin...',
+          text: t.authPage.loginSuccessAdmin,
         });
         setTimeout(() => {
           window.location.href = '/admin';
@@ -51,7 +51,7 @@ export default function ConnexionPage() {
         // Standard user login
         setStatusMsg({
           type: 'success',
-          text: 'Connexion réussie ! Bienvenue sur FeelToHome.',
+          text: t.authPage.loginSuccessUser,
         });
         setTimeout(() => {
           window.location.href = '/';
@@ -59,7 +59,7 @@ export default function ConnexionPage() {
       } else {
         setStatusMsg({
           type: 'error',
-          text: 'Veuillez saisir votre identifiant et votre mot de passe.',
+          text: t.authPage.loginErrorEmpty,
         });
       }
     }, 400);
@@ -110,7 +110,7 @@ export default function ConnexionPage() {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label htmlFor="login-identifier" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-              Adresse e-mail, téléphone ou Nom d'utilisateur
+              {t.authPage.identifierLabel}
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -122,7 +122,7 @@ export default function ConnexionPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Ex: Donayen, ou votre.email@exemple.com"
+                placeholder="Ex: Donayen, info@feeltohome.com"
                 aria-describedby={statusMsg ? 'login-status-msg' : undefined}
                 aria-invalid={statusMsg?.type === 'error'}
                 className="w-full pl-10 pr-4 py-3 text-sm rounded-none border border-slate-300 focus:outline-none focus:border-brand-500 bg-slate-50 font-semibold text-slate-800"
@@ -152,24 +152,24 @@ export default function ConnexionPage() {
                 placeholder="••••••••"
                 aria-describedby={statusMsg ? 'login-status-msg' : undefined}
                 aria-invalid={statusMsg?.type === 'error'}
-                className="w-full pl-10 pr-10 py-3 text-sm rounded-none border border-slate-300 focus:outline-none focus:border-brand-500 bg-slate-50 font-semibold text-slate-800"
+                className="w-full pl-10 pr-20 py-3 text-sm rounded-none border border-slate-300 focus:outline-none focus:border-brand-500 bg-slate-50 font-semibold text-slate-800"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                aria-label={showPassword ? t.authPage.hidePassword : t.authPage.showPassword}
                 className="absolute inset-y-0 right-0 px-3 flex items-center gap-1.5 text-slate-500 hover:text-brand-600 cursor-pointer z-10 select-none"
-                title={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                title={showPassword ? t.authPage.hidePassword : t.authPage.showPassword}
               >
                 <i className={`fa-solid ${showPassword ? 'fa-eye-slash text-brand-600 text-sm' : 'fa-eye text-slate-400 text-sm'}`} aria-hidden="true"></i>
-                <span className="text-[11px] font-bold uppercase text-slate-600 hover:text-brand-600">{showPassword ? 'Masquer' : 'Afficher'}</span>
+                <span className="text-[11px] font-bold uppercase text-slate-600 hover:text-brand-600">{showPassword ? t.authPage.hidePassword : t.authPage.showPassword}</span>
               </button>
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs rounded-none shadow-xs transition-all flex items-center justify-center gap-2 border border-brand-600 active:scale-98"
+            className="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs rounded-none shadow-xs transition-all flex items-center justify-center gap-2 border border-brand-600 active:scale-98 cursor-pointer"
           >
             <i className="fa-solid fa-right-to-bracket text-xs"></i>
             <span>{t.authPage.loginSubmitBtn}</span>

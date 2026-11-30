@@ -26,7 +26,7 @@ export default function InscriptionPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatusMsg(`Compte ${formData.role === 'PROPRIETAIRE' ? 'Hôte / Propriétaire' : 'Voyageur / Client'} créé avec succès ! Bienvenue ${formData.prenom}.`);
+    setStatusMsg(`${formData.role === 'PROPRIETAIRE' ? t.authPage.hostRole : t.authPage.clientRole} — ${formData.prenom}`);
   };
 
   return (
@@ -53,20 +53,20 @@ export default function InscriptionPage() {
             <div>
               <span>{statusMsg}</span>
               <p className="mt-1 font-normal text-emerald-800">
-                Vous pouvez maintenant vous connecter avec vos identifiants sur la page de Connexion.
+                {t.authPage.registerNoticeDesc}
               </p>
             </div>
           </div>
         )}
 
         {/* Role Selector Tabs */}
-        <div role="radiogroup" aria-label="Type de compte" className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-none border border-slate-200">
+        <div role="radiogroup" aria-label={t.authPage.accountType} className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-none border border-slate-200">
           <button
             type="button"
             role="radio"
             aria-checked={formData.role === 'CLIENT'}
             onClick={() => setFormData({ ...formData, role: 'CLIENT' })}
-            className={`py-2 text-xs font-bold rounded-none transition-all flex items-center justify-center gap-1.5 ${
+            className={`py-2 text-xs font-bold rounded-none transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               formData.role === 'CLIENT'
                 ? 'bg-slate-900 text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -80,7 +80,7 @@ export default function InscriptionPage() {
             role="radio"
             aria-checked={formData.role === 'PROPRIETAIRE'}
             onClick={() => setFormData({ ...formData, role: 'PROPRIETAIRE' })}
-            className={`py-2 text-xs font-bold rounded-none transition-all flex items-center justify-center gap-1.5 ${
+            className={`py-2 text-xs font-bold rounded-none transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               formData.role === 'PROPRIETAIRE'
                 ? 'bg-brand-500 text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -105,7 +105,7 @@ export default function InscriptionPage() {
                 required
                 value={formData.prenom}
                 onChange={handleChange}
-                placeholder="Jean"
+                placeholder="Ex: Paul"
                 className="w-full px-3.5 py-2.5 text-sm rounded-none border border-slate-300 focus:outline-none focus:border-brand-500 bg-slate-50 font-semibold text-slate-800"
               />
             </div>
@@ -120,7 +120,7 @@ export default function InscriptionPage() {
                 required
                 value={formData.nom}
                 onChange={handleChange}
-                placeholder="Dupont"
+                placeholder="Ex: Mbarga"
                 className="w-full px-3.5 py-2.5 text-sm rounded-none border border-slate-300 focus:outline-none focus:border-brand-500 bg-slate-50 font-semibold text-slate-800"
               />
             </div>
@@ -183,16 +183,16 @@ export default function InscriptionPage() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full pl-3.5 pr-10 py-2.5 text-sm rounded-none border border-slate-300 focus:outline-none focus:border-brand-500 bg-slate-50 font-semibold text-slate-800"
+                  className="w-full pl-3.5 pr-20 py-2.5 text-sm rounded-none border border-slate-300 focus:outline-none focus:border-brand-500 bg-slate-50 font-semibold text-slate-800"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  aria-label={showPassword ? t.authPage.hidePassword : t.authPage.showPassword}
                   className="absolute inset-y-0 right-0 px-2.5 flex items-center gap-1 text-slate-500 hover:text-brand-600 cursor-pointer z-10 select-none"
                 >
                   <i className={`fa-solid ${showPassword ? 'fa-eye-slash text-brand-600 text-xs' : 'fa-eye text-slate-400 text-xs'}`} aria-hidden="true"></i>
-                  <span className="text-[10px] font-bold uppercase text-slate-600 hover:text-brand-600">{showPassword ? 'Masquer' : 'Afficher'}</span>
+                  <span className="text-[10px] font-bold uppercase text-slate-600 hover:text-brand-600">{showPassword ? t.authPage.hidePassword : t.authPage.showPassword}</span>
                 </button>
               </div>
             </div>
@@ -214,11 +214,11 @@ export default function InscriptionPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  aria-label={showPassword ? t.authPage.hidePassword : t.authPage.showPassword}
                   className="absolute inset-y-0 right-0 px-2.5 flex items-center gap-1 text-slate-500 hover:text-brand-600 cursor-pointer z-10 select-none"
                 >
                   <i className={`fa-solid ${showPassword ? 'fa-eye-slash text-brand-600 text-xs' : 'fa-eye text-slate-400 text-xs'}`} aria-hidden="true"></i>
-                  <span className="text-[10px] font-bold uppercase text-slate-600 hover:text-brand-600">{showPassword ? 'Masquer' : 'Afficher'}</span>
+                  <span className="text-[10px] font-bold uppercase text-slate-600 hover:text-brand-600">{showPassword ? t.authPage.hidePassword : t.authPage.showPassword}</span>
                 </button>
               </div>
             </div>
@@ -226,7 +226,7 @@ export default function InscriptionPage() {
 
           <button
             type="submit"
-            className="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs rounded-none shadow-xs transition-all flex items-center justify-center gap-2 border border-brand-600 active:scale-98 mt-2"
+            className="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs rounded-none shadow-xs transition-all flex items-center justify-center gap-2 border border-brand-600 active:scale-98 mt-2 cursor-pointer"
           >
             <i className="fa-solid fa-user-plus text-xs"></i>
             <span>{t.authPage.registerSubmitBtn}</span>

@@ -94,13 +94,13 @@ export const Footer: React.FC = () => {
 
           {/* Payment Methods */}
           <div className="space-y-4">
-            <h4 className="text-white font-bold text-sm">Modes de Paiement Acceptés</h4>
+            <h4 className="text-white font-bold text-sm">{t.footer.paymentsTitle}</h4>
             
             <div className="flex flex-wrap gap-2 text-xs font-bold">
               <span className="px-3 py-1.5 bg-orange-950/80 text-orange-400 border border-orange-800/60 rounded-none">Orange Money</span>
               <span className="px-3 py-1.5 bg-yellow-950/80 text-yellow-400 border border-yellow-800/60 rounded-none">MTN MoMo</span>
-              <span className="px-3 py-1.5 bg-blue-950/80 text-blue-400 border border-blue-800/60 rounded-none">Carte Bancaire</span>
-              <span className="px-3 py-1.5 bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 rounded-none">Paiement Arrivée</span>
+              <span className="px-3 py-1.5 bg-blue-950/80 text-blue-400 border border-blue-800/60 rounded-none">{t.footer.bankCard}</span>
+              <span className="px-3 py-1.5 bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 rounded-none">{t.footer.cashArrival}</span>
             </div>
           </div>
         </div>

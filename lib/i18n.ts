@@ -13,12 +13,15 @@ export const translations = {
       publishListing: 'Publier une annonce',
       login: 'Connexion',
       register: 'Inscription',
+      selectLanguage: 'Choisir la langue',
     },
     hero: {
       title: 'FeelToHome',
       slogan: 'Trouvez votre chez-vous au Cameroun',
       subtitle: 'Réservez des hôtels, appartements meublés, studios et villas de standing à Douala, Yaoundé, Kribi et Limbe.',
+      badge: 'Des logements de standing au Cameroun',
       quickSearch: 'Recherche rapide',
+      directSearchSub: 'Recherche directe de séjours',
       destinationLabel: 'Destination',
       destinationPlaceholder: 'Ex: Douala, Yaoundé, Kribi...',
       checkIn: 'Arrivée',
@@ -26,6 +29,20 @@ export const translations = {
       guests: 'Voyageurs',
       guestsPlaceholder: '2 adultes • 1 chambre',
       searchBtn: 'Rechercher un séjour',
+    },
+    calendar: {
+      months: [
+        'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+        'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+      ],
+      days: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+      selectCheckIn: "Sélectionner la date d'arrivée",
+      selectCheckOut: "Sélectionner la date de départ",
+      prevMonth: 'Mois précédent',
+      nextMonth: 'Mois suivant',
+      close: 'Fermer le calendrier',
+      clearDates: 'Effacer les dates',
+      validate: 'Valider',
     },
     homePage: {
       demoTitle: 'Logements en démonstration',
@@ -57,8 +74,13 @@ export const translations = {
       sortPriceDesc: 'Prix décroissant',
       sortRecent: 'Plus récents',
       allTypes: 'Tous',
+      stayTypesTitle: 'Types de séjours',
+      propertyTypeLabel: 'Type de bien',
       resetFilters: 'Réinitialiser les filtres',
+      applyFilters: 'Appliquer les filtres',
       priceRange: 'Plage de prix (XAF)',
+      minPricePlaceholder: 'Min (XAF)',
+      maxPricePlaceholder: 'Max (XAF)',
       cityLabel: 'Ville',
       allCities: 'Toutes les villes',
       amenitiesLabel: 'Équipements',
@@ -74,14 +96,34 @@ export const translations = {
       hostTitle: 'Hôte partenaire',
       verifiedAccount: 'Compte vérifié',
       capacity: 'pers.',
+      capacityLabel: 'Capacité',
       bedrooms: 'ch.',
+      bedroomsLabel: 'Chambres',
       beds: 'lits',
+      bedsLabel: 'Couchages',
       bathrooms: 'sdb',
+      bathroomsLabel: 'Salles de bain',
       galleryTitle: 'Galerie photos',
+      prevPhoto: 'Photo précédente',
+      nextPhoto: 'Photo suivante',
+      closeGallery: 'Fermer la galerie',
+      save: 'Enregistrer',
+      saved: 'Enregistré',
+      addToFavorites: 'Ajouter aux favoris',
+      removeFromFavorites: 'Retirer des favoris',
       notFoundTitle: 'Logement introuvable',
       notFoundDesc: 'Le logement recherché n’existe pas ou n’est plus disponible.',
       reservationNote: 'Sélection des dates et voyageurs lors de l\'étape suivante',
       noChargeNote: 'Aucun montant ne sera débité à cette étape.',
+      night: 'nuit',
+      nights: 'nuits',
+      directBooking: 'Réservation Directe',
+      ratePerNight: 'Tarif par nuit :',
+      stayDuration: 'Durée du séjour',
+      totalAmount: 'Montant total à payer :',
+      sendWhatsapp: 'Envoyer ma réservation via WhatsApp',
+      callService: 'Appeler le Service Client (+237 696 58 04 87)',
+      paymentMethod: 'Mode de paiement',
     },
     reassurance: {
       title: 'Les essentiels pour un séjour confortable',
@@ -141,7 +183,7 @@ export const translations = {
       locationTitle: 'Localisation du Siège',
       addressLabel: 'Adresse :',
       emailLabel: 'Email :',
-
+      callOrWhatsapp: 'Appeler / WhatsApp →',
       paymentsTitle: 'Modes de Paiement Acceptés',
       formTitle: 'Envoyez-nous un Message',
       formSubtitle: 'Remplissez ce formulaire et notre équipe à Douala vous répondra sous 30 minutes.',
@@ -170,6 +212,7 @@ export const translations = {
       typeLabel: 'Type de bien',
       nightlyRateLabel: 'Prix moyen par nuit :',
       nightsLabel: 'Nuits réservées par mois :',
+      nightsCount: 'nuits',
       estimatedIncomeTitle: 'Revenu Mensuel Estimé',
       estimatedIncomeNotice: 'Basé sur un taux d\'occupation de',
       formTitle: 'Inscrire Votre Logement',
@@ -178,17 +221,23 @@ export const translations = {
       quartierLabel: 'Quartier / Emplacement *',
       desiredPriceLabel: 'Tarif Souhaité (FCFA / nuit)',
       submitHostBtn: 'Soumettre mon Logement',
-      successHostTitle: 'Demande d\'Hôte Transmise !',
-      successHostDesc: 'Merci. Votre bien est en cours de vérification. Notre équipe vous contactera.',
+      successHostTitle: 'Demande de Partenariat Transmise avec Succès !',
+      successHostDesc: 'Votre candidature pour votre bien a bien été enregistrée dans notre système.',
+      activationTitle: 'Activation de votre Espace Hôte Partenaire :',
+      advisorStep: '1. Un conseiller FeelToHome vérifie vos coordonnées (contact direct sous 24h).',
+      dashboardStep: '2. Une fois votre compte validé, vous accédez à votre Tableau de Bord Propriétaire.',
     },
     authPage: {
       loginTitle: 'Connexion',
       loginSubtitle: 'Accédez à votre espace FeelToHome',
       loginNoticeTitle: 'Fonctionnalité bientôt disponible :',
       loginNoticeDesc: 'La connexion par identifiants uniques sera active lors de la mise en production officielle des comptes utilisateurs.',
+      identifierLabel: 'Adresse e-mail, téléphone ou nom d\'utilisateur',
       emailOrPhoneLabel: 'Adresse e-mail ou téléphone',
       passwordLabel: 'Mot de passe',
       forgotPassword: 'Oublié ?',
+      showPassword: 'Afficher',
+      hidePassword: 'Masquer',
       loginSubmitBtn: 'Se connecter',
       noAccountYet: 'Vous n\'avez pas encore de compte ?',
       registerFreeLink: 'S\'inscrire gratuitement',
@@ -196,6 +245,7 @@ export const translations = {
       registerSubtitle: 'Rejoignez la communauté FeelToHome au Cameroun',
       registerNoticeTitle: 'Fonctionnalité en déploiement :',
       registerNoticeDesc: 'La création automatique de compte profilé sera activée sous peu. Vos coordonnées ont été pré-enregistrées.',
+      accountType: 'Type de compte',
       clientRole: 'Voyageur / Client',
       hostRole: 'Hôte / Propriétaire',
       firstNameLabel: 'Prénom *',
@@ -204,14 +254,20 @@ export const translations = {
       confirmPasswordLabel: 'Confirmer mot de passe *',
       registerSubmitBtn: 'S\'inscrire sur FeelToHome',
       alreadyHaveAccount: 'Vous avez déjà un compte ?',
+      loginSuccessAdmin: 'Connexion Administrateur réussie ! Redirection vers le Tableau de Bord Admin...',
+      loginSuccessUser: 'Connexion réussie ! Bienvenue sur FeelToHome.',
+      loginErrorEmpty: 'Veuillez saisir votre identifiant et votre mot de passe.',
     },
     footer: {
       aboutTitle: 'À propos de FeelToHome',
       aboutText: 'La plateforme de réservation de logements de référence au Cameroun. Trouvez et réservez des appartements, studios et villas en toute confiance.',
       quickLinks: 'Liens Rapides',
       typesTitle: 'Types de Logements',
+      paymentsTitle: 'Modes de Paiement Acceptés',
       rights: 'Tous droits réservés.',
       realizedBy: 'Réalisé par',
+      cashArrival: 'Paiement Arrivée',
+      bankCard: 'Carte Bancaire',
     }
   },
   en: {
@@ -226,12 +282,15 @@ export const translations = {
       publishListing: 'List a property',
       login: 'Sign In',
       register: 'Sign Up',
+      selectLanguage: 'Choose language',
     },
     hero: {
       title: 'FeelToHome',
       slogan: 'Find your home in Cameroon',
       subtitle: 'Book top-tier hotels, furnished apartments, studios, and villas in Douala, Yaoundé, Kribi, and Limbe.',
+      badge: 'Premium accommodations in Cameroon',
       quickSearch: 'Quick Search',
+      directSearchSub: 'Direct search for stays',
       destinationLabel: 'Destination',
       destinationPlaceholder: 'Ex: Douala, Yaoundé, Kribi...',
       checkIn: 'Check-in',
@@ -239,6 +298,20 @@ export const translations = {
       guests: 'Guests',
       guestsPlaceholder: '2 adults • 1 room',
       searchBtn: 'Search stays',
+    },
+    calendar: {
+      months: [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ],
+      days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      selectCheckIn: 'Select check-in date',
+      selectCheckOut: 'Select check-out date',
+      prevMonth: 'Previous month',
+      nextMonth: 'Next month',
+      close: 'Close calendar',
+      clearDates: 'Clear dates',
+      validate: 'Confirm',
     },
     homePage: {
       demoTitle: 'Demonstration Properties',
@@ -270,8 +343,13 @@ export const translations = {
       sortPriceDesc: 'Price: High to Low',
       sortRecent: 'Newest First',
       allTypes: 'All',
+      stayTypesTitle: 'Stay Types',
+      propertyTypeLabel: 'Property Type',
       resetFilters: 'Reset Filters',
+      applyFilters: 'Apply Filters',
       priceRange: 'Price Range (XAF)',
+      minPricePlaceholder: 'Min (XAF)',
+      maxPricePlaceholder: 'Max (XAF)',
       cityLabel: 'City',
       allCities: 'All Cities',
       amenitiesLabel: 'Amenities',
@@ -287,14 +365,34 @@ export const translations = {
       hostTitle: 'Partner Host',
       verifiedAccount: 'Verified Account',
       capacity: 'guests',
+      capacityLabel: 'Capacity',
       bedrooms: 'bd.',
+      bedroomsLabel: 'Bedrooms',
       beds: 'beds',
+      bedsLabel: 'Beds',
       bathrooms: 'ba.',
+      bathroomsLabel: 'Bathrooms',
       galleryTitle: 'Photo Gallery',
+      prevPhoto: 'Previous photo',
+      nextPhoto: 'Next photo',
+      closeGallery: 'Close gallery',
+      save: 'Save',
+      saved: 'Saved',
+      addToFavorites: 'Add to favorites',
+      removeFromFavorites: 'Remove from favorites',
       notFoundTitle: 'Property Not Found',
       notFoundDesc: 'The property you are looking for does not exist or is no longer listed.',
       reservationNote: 'Date and guest selection in the next step',
       noChargeNote: 'No payment will be charged at this step.',
+      night: 'night',
+      nights: 'nights',
+      directBooking: 'Direct Booking',
+      ratePerNight: 'Price per night:',
+      stayDuration: 'Duration of stay',
+      totalAmount: 'Total amount to pay:',
+      sendWhatsapp: 'Send booking via WhatsApp',
+      callService: 'Call Customer Service (+237 696 58 04 87)',
+      paymentMethod: 'Payment method',
     },
     reassurance: {
       title: 'Essentials for a comfortable stay',
@@ -354,7 +452,7 @@ export const translations = {
       locationTitle: 'Headquarters Location',
       addressLabel: 'Address:',
       emailLabel: 'Email:',
-
+      callOrWhatsapp: 'Call / WhatsApp →',
       paymentsTitle: 'Accepted Payment Methods',
       formTitle: 'Send Us a Message',
       formSubtitle: 'Fill out this form and our Douala team will reply within 30 minutes.',
@@ -383,6 +481,7 @@ export const translations = {
       typeLabel: 'Property Type',
       nightlyRateLabel: 'Average price per night:',
       nightsLabel: 'Nights booked per month:',
+      nightsCount: 'nights',
       estimatedIncomeTitle: 'Estimated Monthly Income',
       estimatedIncomeNotice: 'Based on an occupancy rate of',
       formTitle: 'List Your Property',
@@ -391,17 +490,23 @@ export const translations = {
       quartierLabel: 'Neighborhood / Location *',
       desiredPriceLabel: 'Desired Rate (FCFA / night)',
       submitHostBtn: 'Submit My Property',
-      successHostTitle: 'Host Request Submitted!',
-      successHostDesc: 'Thank you. Your property is being verified. Our team will contact you.',
+      successHostTitle: 'Partnership Request Submitted Successfully!',
+      successHostDesc: 'Your property registration has been recorded in our system.',
+      activationTitle: 'Activating your Partner Host Space:',
+      advisorStep: '1. A FeelToHome advisor verifies your details (direct contact within 24h).',
+      dashboardStep: '2. Once verified, access your personal Owner Dashboard.',
     },
     authPage: {
       loginTitle: 'Sign In',
       loginSubtitle: 'Access your FeelToHome account',
       loginNoticeTitle: 'Feature coming soon:',
       loginNoticeDesc: 'Single sign-on connection will be active upon official release of user accounts.',
+      identifierLabel: 'Email, phone number or username',
       emailOrPhoneLabel: 'Email address or phone',
       passwordLabel: 'Password',
       forgotPassword: 'Forgot?',
+      showPassword: 'Show',
+      hidePassword: 'Hide',
       loginSubmitBtn: 'Sign In',
       noAccountYet: 'Don\'t have an account yet?',
       registerFreeLink: 'Register for free',
@@ -409,6 +514,7 @@ export const translations = {
       registerSubtitle: 'Join the FeelToHome community in Cameroon',
       registerNoticeTitle: 'Feature being deployed:',
       registerNoticeDesc: 'Automatic profile account creation will be active shortly. Your details have been pre-registered.',
+      accountType: 'Account type',
       clientRole: 'Traveler / Guest',
       hostRole: 'Host / Owner',
       firstNameLabel: 'First Name *',
@@ -417,14 +523,20 @@ export const translations = {
       confirmPasswordLabel: 'Confirm Password *',
       registerSubmitBtn: 'Register on FeelToHome',
       alreadyHaveAccount: 'Already have an account?',
+      loginSuccessAdmin: 'Admin login successful! Redirecting to dashboard...',
+      loginSuccessUser: 'Login successful! Welcome to FeelToHome.',
+      loginErrorEmpty: 'Please enter your username/email and password.',
     },
     footer: {
       aboutTitle: 'About FeelToHome',
       aboutText: 'Cameroon’s premier accommodation booking platform. Find and book apartments, studios, and villas with confidence.',
       quickLinks: 'Quick Links',
       typesTitle: 'Property Types',
+      paymentsTitle: 'Accepted Payment Methods',
       rights: 'All rights reserved.',
       realizedBy: 'Built by',
+      cashArrival: 'Cash on Arrival',
+      bankCard: 'Credit Card',
     }
   },
   de: {
@@ -439,12 +551,15 @@ export const translations = {
       publishListing: 'Unterkunft anbieten',
       login: 'Anmelden',
       register: 'Registrieren',
+      selectLanguage: 'Sprache wählen',
     },
     hero: {
       title: 'FeelToHome',
       slogan: 'Finden Sie Ihr Zuhause in Kamerun',
       subtitle: 'Buchen Sie Hotels, möblierte Wohnungen, Studios und Villen in Douala, Yaoundé, Kribi und Limbe.',
+      badge: 'Erstklassige Unterkünfte in Kamerun',
       quickSearch: 'Schnellsuche',
+      directSearchSub: 'Direkte Aufenthaltssuche',
       destinationLabel: 'Reiseziel',
       destinationPlaceholder: 'Z.B.: Douala, Yaoundé, Kribi...',
       checkIn: 'Anreise',
@@ -452,6 +567,20 @@ export const translations = {
       guests: 'Gäste',
       guestsPlaceholder: '2 Erwachsene • 1 Zimmer',
       searchBtn: 'Aufenthalt suchen',
+    },
+    calendar: {
+      months: [
+        'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+        'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'
+      ],
+      days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+      selectCheckIn: 'Anreisedatum auswählen',
+      selectCheckOut: 'Abreisedatum auswählen',
+      prevMonth: 'Vorheriger Monat',
+      nextMonth: 'Nächster Monat',
+      close: 'Kalender schließen',
+      clearDates: 'Daten löschen',
+      validate: 'Bestätigen',
     },
     homePage: {
       demoTitle: 'Demonstrationsunterkünfte',
@@ -483,8 +612,13 @@ export const translations = {
       sortPriceDesc: 'Preis: absteigend',
       sortRecent: 'Neueste zuerst',
       allTypes: 'Alle',
+      stayTypesTitle: 'Aufenthaltsarten',
+      propertyTypeLabel: 'Unterkunftstyp',
       resetFilters: 'Filter zurücksetzen',
+      applyFilters: 'Filter anwenden',
       priceRange: 'Preisbereich (XAF)',
+      minPricePlaceholder: 'Min (XAF)',
+      maxPricePlaceholder: 'Max (XAF)',
       cityLabel: 'Stadt',
       allCities: 'Alle Städte',
       amenitiesLabel: 'Ausstattung',
@@ -500,14 +634,34 @@ export const translations = {
       hostTitle: 'Partner-Gastgeber',
       verifiedAccount: 'Geprüftes Konto',
       capacity: 'Gäste',
+      capacityLabel: 'Kapazität',
       bedrooms: 'Schlafz.',
+      bedroomsLabel: 'Schlafzimmer',
       beds: 'Betten',
+      bedsLabel: 'Schlafplätze',
       bathrooms: 'Bäder',
+      bathroomsLabel: 'Badezimmer',
       galleryTitle: 'Fotogalerie',
+      prevPhoto: 'Vorheriges Foto',
+      nextPhoto: 'Nächstes Foto',
+      closeGallery: 'Galerie schließen',
+      save: 'Speichern',
+      saved: 'Gespeichert',
+      addToFavorites: 'Zu Favoriten hinzufügen',
+      removeFromFavorites: 'Aus Favoriten entfernen',
       notFoundTitle: 'Unterkunft nicht gefunden',
       notFoundDesc: 'Die gesuchte Unterkunft existiert nicht mehr oder ist nicht verfügbar.',
       reservationNote: 'Datum und Gästeauswahl im nächsten Schritt',
       noChargeNote: 'In diesem Schritt wird keine Zahlung abgebucht.',
+      night: 'Nacht',
+      nights: 'Nächte',
+      directBooking: 'Direktbuchung',
+      ratePerNight: 'Preis pro Nacht:',
+      stayDuration: 'Aufenthaltsdauer',
+      totalAmount: 'Zu zahlender Gesamtbetrag:',
+      sendWhatsapp: 'Buchung via WhatsApp senden',
+      callService: 'Kundenservice anrufen (+237 696 58 04 87)',
+      paymentMethod: 'Zahlungsmethode',
     },
     reassurance: {
       title: 'Das Wesentliche für einen komfortablen Aufenthalt',
@@ -567,7 +721,7 @@ export const translations = {
       locationTitle: 'Standort des Hauptsitzes',
       addressLabel: 'Adresse:',
       emailLabel: 'E-Mail:',
-
+      callOrWhatsapp: 'Anrufen / WhatsApp →',
       paymentsTitle: 'Akzeptierte Zahlungsmethoden',
       formTitle: 'Senden Sie uns eine Nachricht',
       formSubtitle: 'Füllen Sie dieses Formular aus. Unser Team antwortet innerhalb von 30 Minuten.',
@@ -596,6 +750,7 @@ export const translations = {
       typeLabel: 'Unterkunftstyp',
       nightlyRateLabel: 'Durchschnittspreis pro Nacht:',
       nightsLabel: 'Gebuchte Nächte pro Monat:',
+      nightsCount: 'Nächte',
       estimatedIncomeTitle: 'Geschätztes Monatseinkommen',
       estimatedIncomeNotice: 'Basierend auf der Auslastung von',
       formTitle: 'Ihre Unterkunft registrieren',
@@ -604,17 +759,23 @@ export const translations = {
       quartierLabel: 'Stadtviertel / Lage *',
       desiredPriceLabel: 'Wunschpreis (FCFA / Nacht)',
       submitHostBtn: 'Meine Unterkunft einreichen',
-      successHostTitle: 'Gastgeberanfrage übermittelt!',
-      successHostDesc: 'Vielen Dank. Ihre Unterkunft wird geprüft. Unser Team wird Sie kontaktieren.',
+      successHostTitle: 'Partneranfrage erfolgreich übermittelt!',
+      successHostDesc: 'Ihre Registrierung wurde erfolgreich in unserem System erfasst.',
+      activationTitle: 'Aktivierung Ihres Partner-Gastgeberbereichs:',
+      advisorStep: '1. Ein FeelToHome-Berater überprüft Ihre Angaben (direkter Kontakt innerhalb von 24 Std.).',
+      dashboardStep: '2. Nach der Freischaltung erhalten Sie Zugriff auf Ihr Eigentümer-Dashboard.',
     },
     authPage: {
       loginTitle: 'Anmelden',
       loginSubtitle: 'Greifen Sie auf Ihr FeelToHome-Konto zu',
       loginNoticeTitle: 'Funktion demnächst verfügbar:',
       loginNoticeDesc: 'Die Anmeldung mit eindeutigen Anmeldedaten wird in Kürze aktiv.',
+      identifierLabel: 'E-Mail, Telefon oder Benutzername',
       emailOrPhoneLabel: 'E-Mail-Adresse oder Telefon',
       passwordLabel: 'Passwort',
       forgotPassword: 'Vergessen?',
+      showPassword: 'Anzeigen',
+      hidePassword: 'Verbergen',
       loginSubmitBtn: 'Anmelden',
       noAccountYet: 'Noch kein Konto?',
       registerFreeLink: 'Kostenlos registrieren',
@@ -622,6 +783,7 @@ export const translations = {
       registerSubtitle: 'Treten Sie der FeelToHome-Community in Kamerun bei',
       registerNoticeTitle: 'Funktion wird bereitgestellt:',
       registerNoticeDesc: 'Die automatische Kontoerstellung wird in Kürze aktiviert.',
+      accountType: 'Kontotyp',
       clientRole: 'Reisender / Gast',
       hostRole: 'Gastgeber / Eigentümer',
       firstNameLabel: 'Vorname *',
@@ -630,14 +792,218 @@ export const translations = {
       confirmPasswordLabel: 'Passwort bestätigen *',
       registerSubmitBtn: 'Bei FeelToHome registrieren',
       alreadyHaveAccount: 'Haben Sie bereits ein Konto?',
+      loginSuccessAdmin: 'Administrator-Anmeldung erfolgreich! Weiterleitung zum Dashboard...',
+      loginSuccessUser: 'Erfolgreich angemeldet! Willkommen bei FeelToHome.',
+      loginErrorEmpty: 'Bitte geben Sie Ihre Kennung und Ihr Passwort ein.',
     },
     footer: {
       aboutTitle: 'Über FeelToHome',
       aboutText: 'Die führende Buchungsplattform für Unterkünfte in Kamerun. Buchen Sie Wohnungen, Studios und Villen mit Vertrauen.',
       quickLinks: 'Schnelllinks',
       typesTitle: 'Unterkunftstypen',
+      paymentsTitle: 'Akzeptierte Zahlungsmethoden',
       rights: 'Alle Rechte vorbehalten.',
       realizedBy: 'Erstellt von',
+      cashArrival: 'Barzahlung bei Ankunft',
+      bankCard: 'Kreditkarte',
     }
   }
 };
+
+/**
+ * Dictionnaire complet des traductions d'équipements pour l'anglais et l'allemand.
+ */
+export const AMENITIES_TRANSLATIONS: Record<string, Record<Locale, string>> = {
+  wifi: {
+    fr: 'Wi-Fi Haut Débit',
+    en: 'High-Speed Wi-Fi',
+    de: 'Highspeed-WLAN',
+  },
+  piscine: {
+    fr: 'Piscine',
+    en: 'Swimming Pool',
+    de: 'Schwimmbad',
+  },
+  climatisation: {
+    fr: 'Climatisation',
+    en: 'Air Conditioning',
+    de: 'Klimaanlage',
+  },
+  parking: {
+    fr: 'Parking Sécurisé',
+    en: 'Secure Parking',
+    de: 'Sicherer Parkplatz',
+  },
+  'vue-mer': {
+    fr: 'Vue sur Mer',
+    en: 'Sea View',
+    de: 'Meerblick',
+  },
+  generateur: {
+    fr: 'Groupe Électrogène',
+    en: 'Power Generator',
+    de: 'Stromgenerator',
+  },
+  bbq: {
+    fr: 'Barbecue',
+    en: 'Barbecue',
+    de: 'Grill',
+  },
+  tv: {
+    fr: 'Canal+ HD / Smart TV',
+    en: 'Cable / Smart TV',
+    de: 'Smart-TV / Kabel',
+  },
+  securite: {
+    fr: 'Gardien 24/7',
+    en: '24/7 Security Guard',
+    de: '24/7 Sicherheitsdienst',
+  },
+  cuisine: {
+    fr: 'Cuisine Équipée',
+    en: 'Equipped Kitchen',
+    de: 'Ausgestattete Küche',
+  },
+  spa: {
+    fr: 'Spa & Hammam',
+    en: 'Spa & Steam Room',
+    de: 'Spa & Dampfbad',
+  },
+  breakfast: {
+    fr: 'Petit-Déjeuner Inclus',
+    en: 'Breakfast Included',
+    de: 'Frühstück inbegriffen',
+  },
+  'vue-montagne': {
+    fr: 'Vue Montagne',
+    en: 'Mountain View',
+    de: 'Bergblick',
+  },
+};
+
+/**
+ * Traduction dynamique des logements du catalogue de démo en anglais et allemand.
+ */
+export const LISTINGS_TRANSLATIONS: Record<string, Record<Locale, { nom: string; description: string }>> = {
+  'hotel-sawa-luxury-suite': {
+    fr: {
+      nom: 'Hôtel Sawa Luxury Suite',
+      description: 'Hôtel haut de gamme au cœur de Bonanjo avec piscine olympique, vue panoramique sur le fleuve Wouri et service room 24/7.',
+    },
+    en: {
+      nom: 'Hotel Sawa Luxury Suite',
+      description: 'Top-tier luxury hotel in the heart of Bonanjo featuring an Olympic-size pool, panoramic view of the Wouri River, and 24/7 room service.',
+    },
+    de: {
+      nom: 'Hotel Sawa Luxus-Suite',
+      description: 'Erstklassiges Luxushotel im Herzen von Bonanjo mit olympischem Pool, Panoramablick auf den Fluss Wouri und 24/7-Zimmerservice.',
+    },
+  },
+  'residence-oceanfront-kribi': {
+    fr: {
+      nom: 'Résidence Oceanfront Kribi',
+      description: 'Superbe villa privée pieds dans l\'eau au bord de la plage de Kribi avec accès direct à l\'océan Atlantique et jardin tropical.',
+    },
+    en: {
+      nom: 'Oceanfront Residence Kribi',
+      description: 'Superb private beachfront villa directly on Kribi beach with private access to the Atlantic Ocean and lush tropical gardens.',
+    },
+    de: {
+      nom: 'Residenz Oceanfront Kribi',
+      description: 'Wunderschöne private Strandvilla am Strand von Kribi mit direktem Zugang zum Atlantik und tropischem Garten.',
+    },
+  },
+  'appartement-meuble-chic-bastos': {
+    fr: {
+      nom: 'Appartement Meublé Chic Bastos',
+      description: 'Appartement standing entièrement équipé dans le quartier ambassades de Bastos. Idéal pour séjours d\'affaires et diplomatiques.',
+    },
+    en: {
+      nom: 'Chic Furnished Apartment Bastos',
+      description: 'Premium fully equipped apartment in the diplomatic quarter of Bastos. Ideal for business, executive, and diplomatic stays.',
+    },
+    de: {
+      nom: 'Chicke möblierte Wohnung Bastos',
+      description: 'Voll ausgestattete Luxuswohnung im Diplomatenviertel Bastos. Ideal für Geschäftsreisen und diplomatische Aufenthalte.',
+    },
+  },
+  'studio-executive-akwa-city': {
+    fr: {
+      nom: 'Studio Executive Akwa City',
+      description: 'Charmant studio moderne et climatisé situé au centre des affaires d\'Akwa. Cuisine équipée, smart TV et lit King Size.',
+    },
+    en: {
+      nom: 'Executive Studio Akwa City',
+      description: 'Charming modern air-conditioned studio located in the business center of Akwa. Equipped kitchen, smart TV, and King-size bed.',
+    },
+    de: {
+      nom: 'Executive Studio Akwa City',
+      description: 'Charmantes, modernes und klimatisiertes Studio im Geschäftszentrum von Akwa. Küche, Smart-TV und Kingsize-Bett.',
+    },
+  },
+  'villa-vip-golf-spa': {
+    fr: {
+      nom: 'Villa VIP Golf & Spa',
+      description: 'Résidence de grand luxe située à Yaoundé Golf. Jardin luxuriant, piscine privée, hammam et majordome dédié.',
+    },
+    en: {
+      nom: 'VIP Villa Golf & Spa',
+      description: 'Ultra-luxury residence located in Yaoundé Golf. Lush private garden, private swimming pool, hammam, and dedicated butler.',
+    },
+    de: {
+      nom: 'VIP-Villa Golf & Spa',
+      description: 'Luxusresidenz in Yaoundé Golf. Üppiger Garten, privater Pool, Dampfbad und persönlicher Butler.',
+    },
+  },
+  'auberge-eco-lodge-limbe': {
+    fr: {
+      nom: 'Auberge Éco-Lodge Limbe',
+      description: 'Auberge pittoresque nichée entre le mont Cameroun et les plages de sable noir de Limbe. Ambiance chaleureuse et petit-déjeuner local inclus.',
+    },
+    en: {
+      nom: 'Eco-Lodge Inn Limbe',
+      description: 'Picturesque lodge nestled between Mount Cameroon and the black volcanic sand beaches of Limbe. Warm atmosphere and local breakfast included.',
+    },
+    de: {
+      nom: 'Öko-Lodge Gasthaus Limbe',
+      description: 'Malerisches Gästehaus zwischen dem Kamerunberg und den schwarzen Sandstränden von Limbe. Herzliche Atmosphäre und lokales Frühstück inklusive.',
+    },
+  },
+};
+
+/**
+ * Traduit un équipement selon la locale active.
+ */
+export function getLocalizedAmenity(slug: string, originalNom: string, locale: Locale): string {
+  if (locale === 'fr') return originalNom;
+  const match = AMENITIES_TRANSLATIONS[slug];
+  if (match && match[locale]) return match[locale];
+  
+  // Recherche par correspondance de nom français
+  const lowerNom = originalNom.toLowerCase();
+  for (const item of Object.values(AMENITIES_TRANSLATIONS)) {
+    if (item.fr.toLowerCase() === lowerNom && item[locale]) {
+      return item[locale];
+    }
+  }
+  return originalNom;
+}
+
+/**
+ * Traduit les champs textuels d'un logement (nom, description, type) selon la locale active.
+ */
+export function getLocalizedListing<T extends { slug: string; nom: string; description: string; type: string; type_display?: string }>(
+  listing: T,
+  locale: Locale
+): T {
+  if (locale === 'fr') return listing;
+  const match = LISTINGS_TRANSLATIONS[listing.slug];
+  const translatedType = translations[locale]?.propertyTypes?.[listing.type as keyof typeof translations['fr']['propertyTypes']];
+
+  return {
+    ...listing,
+    nom: match?.[locale]?.nom || listing.nom,
+    description: match?.[locale]?.description || listing.description,
+    type_display: translatedType || listing.type_display || listing.type,
+  };
+}

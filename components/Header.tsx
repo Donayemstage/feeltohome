@@ -14,7 +14,9 @@ export const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const langMenuRef = useRef<HTMLDivElement>(null);
+
+  const desktopLangRef = useRef<HTMLDivElement>(null);
+  const mobileLangRef = useRef<HTMLDivElement>(null);
 
   const handleLocaleChange = (newLoc: Locale) => {
     setLocale(newLoc);
@@ -34,10 +36,13 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close language dropdown when clicking outside
+  // Close language dropdown when clicking outside (safe for both desktop & mobile)
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const insideDesktop = desktopLangRef.current && desktopLangRef.current.contains(target);
+      const insideMobile = mobileLangRef.current && mobileLangRef.current.contains(target);
+      if (!insideDesktop && !insideMobile) {
         setIsLangMenuOpen(false);
       }
     };
@@ -149,11 +154,12 @@ export const Header: React.FC = () => {
         <div className="hidden md:flex items-center gap-3">
           
           {/* Custom Language Selector Popover with Arrow */}
-          <div ref={langMenuRef} className="relative">
+          <div ref={desktopLangRef} className="relative">
             <button
               type="button"
               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
               className="flex items-center gap-2 border border-slate-200 rounded-none px-3.5 py-1.5 text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200/80 text-slate-800 cursor-pointer shadow-xs"
+              aria-label={t.nav.selectLanguage}
             >
               <i className="fa-solid fa-globe text-brand-600 text-sm"></i>
               <span>{locale === 'fr' ? 'FR — Français' : locale === 'en' ? 'EN — English' : 'DE — Deutsch'}</span>
@@ -163,8 +169,9 @@ export const Header: React.FC = () => {
             {isLangMenuOpen && (
               <div className="absolute right-0 top-full mt-2 w-48 rounded-none shadow-2xl p-1.5 z-50 bg-white border border-slate-200 text-slate-900 animate-in fade-in slide-in-from-top-2 duration-150">
                 <button
+                  type="button"
                   onClick={() => handleLocaleChange('fr')}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold transition-colors ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold transition-colors cursor-pointer ${
                     locale === 'fr'
                       ? 'bg-brand-500 text-white font-bold'
                       : 'hover:bg-slate-100 text-slate-700'
@@ -178,8 +185,9 @@ export const Header: React.FC = () => {
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => handleLocaleChange('en')}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold transition-colors ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold transition-colors cursor-pointer ${
                     locale === 'en'
                       ? 'bg-brand-500 text-white font-bold'
                       : 'hover:bg-slate-100 text-slate-700'
@@ -193,8 +201,9 @@ export const Header: React.FC = () => {
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => handleLocaleChange('de')}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold transition-colors ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold transition-colors cursor-pointer ${
                     locale === 'de'
                       ? 'bg-brand-500 text-white font-bold'
                       : 'hover:bg-slate-100 text-slate-700'
@@ -230,41 +239,55 @@ export const Header: React.FC = () => {
         <div className="flex items-center gap-2 md:hidden">
           
           {/* Mobile Language Popover Button */}
-          <div className="relative">
+          <div ref={mobileLangRef} className="relative">
             <button
               type="button"
               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-              className="flex items-center gap-1.5 border border-slate-200 bg-slate-100 text-slate-800 rounded-none px-2.5 py-1 text-[11px] font-bold"
+              className="flex items-center gap-1.5 border border-slate-200 bg-slate-100 text-slate-800 rounded-none px-2.5 py-1 text-[11px] font-bold cursor-pointer"
+              aria-label={t.nav.selectLanguage}
             >
+              <i className="fa-solid fa-globe text-brand-600 text-xs"></i>
               <span>{locale.toUpperCase()}</span>
               <i className={`fa-solid fa-chevron-down text-[9px] text-slate-500 transition-transform ${isLangMenuOpen ? 'rotate-180' : ''}`}></i>
             </button>
 
             {isLangMenuOpen && (
-              <div className="absolute right-0 top-full mt-2 w-40 rounded-none shadow-2xl p-1 z-50 bg-white border border-slate-200 text-slate-900">
+              <div className="absolute right-0 top-full mt-2 w-44 rounded-none shadow-2xl p-1 z-50 bg-white border border-slate-200 text-slate-900">
                 <button
+                  type="button"
                   onClick={() => handleLocaleChange('fr')}
-                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-none text-xs font-medium ${
-                    locale === 'fr' ? 'bg-brand-500 text-white font-bold' : 'hover:bg-slate-100'
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-medium cursor-pointer ${
+                    locale === 'fr' ? 'bg-brand-500 text-white font-bold' : 'hover:bg-slate-100 text-slate-700'
                   }`}
                 >
-                  <span>🇫🇷</span> <span>FR</span>
+                  <span className="flex items-center gap-2">
+                    <span>🇫🇷</span> <span>Français</span>
+                  </span>
+                  {locale === 'fr' && <i className="fa-solid fa-check text-xs"></i>}
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleLocaleChange('en')}
-                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-none text-xs font-medium ${
-                    locale === 'en' ? 'bg-brand-500 text-white font-bold' : 'hover:bg-slate-100'
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-medium cursor-pointer ${
+                    locale === 'en' ? 'bg-brand-500 text-white font-bold' : 'hover:bg-slate-100 text-slate-700'
                   }`}
                 >
-                  <span>🇬🇧</span> <span>EN</span>
+                  <span className="flex items-center gap-2">
+                    <span>🇬🇧</span> <span>English</span>
+                  </span>
+                  {locale === 'en' && <i className="fa-solid fa-check text-xs"></i>}
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleLocaleChange('de')}
-                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-none text-xs font-medium ${
-                    locale === 'de' ? 'bg-brand-500 text-white font-bold' : 'hover:bg-slate-100'
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-none text-xs font-medium cursor-pointer ${
+                    locale === 'de' ? 'bg-brand-500 text-white font-bold' : 'hover:bg-slate-100 text-slate-700'
                   }`}
                 >
-                  <span>🇩🇪</span> <span>DE</span>
+                  <span className="flex items-center gap-2">
+                    <span>🇩🇪</span> <span>Deutsch</span>
+                  </span>
+                  {locale === 'de' && <i className="fa-solid fa-check text-xs"></i>}
                 </button>
               </div>
             )}
@@ -272,7 +295,7 @@ export const Header: React.FC = () => {
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="p-2 rounded-none text-slate-800 hover:bg-slate-100 transition-colors"
+            className="p-2 rounded-none text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
             aria-label="Menu mobile"
           >
             {isMenuOpen ? <i className="fa-solid fa-xmark text-xl"></i> : <i className="fa-solid fa-bars text-xl"></i>}
@@ -280,9 +303,52 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu with Active Route Highlighting ("foncer") */}
+      {/* Mobile Drawer Menu with Active Route Highlighting & Direct Language Bar */}
       {isMenuOpen && (
         <div className="md:hidden border-b border-slate-200 bg-white text-slate-900 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+          
+          {/* Quick Language Switcher inside Mobile Drawer */}
+          <div className="pb-2 border-b border-slate-100">
+            <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider block mb-1.5">
+              {t.nav.selectLanguage}
+            </span>
+            <div className="grid grid-cols-3 gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleLocaleChange('fr')}
+                className={`py-1.5 px-2 text-xs font-bold rounded-none flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
+                  locale === 'fr'
+                    ? 'bg-brand-500 text-white border-brand-600 shadow-xs'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                <span>🇫🇷</span> <span>FR</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLocaleChange('en')}
+                className={`py-1.5 px-2 text-xs font-bold rounded-none flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
+                  locale === 'en'
+                    ? 'bg-brand-500 text-white border-brand-600 shadow-xs'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                <span>🇬🇧</span> <span>EN</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLocaleChange('de')}
+                className={`py-1.5 px-2 text-xs font-bold rounded-none flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
+                  locale === 'de'
+                    ? 'bg-brand-500 text-white border-brand-600 shadow-xs'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                <span>🇩🇪</span> <span>DE</span>
+              </button>
+            </div>
+          </div>
+
           <Link
             href="/"
             onClick={() => setIsMenuOpen(false)}

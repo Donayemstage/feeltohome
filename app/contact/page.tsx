@@ -75,7 +75,7 @@ export default function ContactPage() {
                     <span className="w-2 h-2 rounded-none bg-emerald-500"></span>
                     <span>+237 696 58 04 87</span>
                   </div>
-                  <span className="text-[10px] text-brand-600 font-extrabold group-hover:translate-x-0.5 transition-transform">Appeler / WhatsApp &rarr;</span>
+                  <span className="text-[10px] text-brand-600 font-extrabold group-hover:translate-x-0.5 transition-transform">{t.contactPage.callOrWhatsapp}</span>
                 </a>
 
                 <a
@@ -86,7 +86,7 @@ export default function ContactPage() {
                     <span className="w-2 h-2 rounded-none bg-emerald-500"></span>
                     <span>+237 681 18 14 56</span>
                   </div>
-                  <span className="text-[10px] text-brand-600 font-extrabold group-hover:translate-x-0.5 transition-transform">Appeler / WhatsApp &rarr;</span>
+                  <span className="text-[10px] text-brand-600 font-extrabold group-hover:translate-x-0.5 transition-transform">{t.contactPage.callOrWhatsapp}</span>
                 </a>
               </div>
             </div>
@@ -115,8 +115,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-
-
             {/* Modes de paiement */}
             <div className="bg-white p-6 rounded-none border border-slate-300 shadow-xs space-y-3">
               <h4 className="font-extrabold text-xs uppercase text-slate-600 tracking-wider">{t.contactPage.paymentsTitle}</h4>
@@ -131,11 +129,11 @@ export default function ContactPage() {
                 </div>
                 <div className="p-2.5 rounded-none bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-2">
                   <i className="fa-solid fa-credit-card text-xs"></i>
-                  <span>Carte Bancaire</span>
+                  <span>{t.footer.bankCard}</span>
                 </div>
                 <div className="p-2.5 rounded-none bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-2">
                   <i className="fa-solid fa-money-bill-wave text-xs"></i>
-                  <span>Paiement Arrivée</span>
+                  <span>{t.footer.cashArrival}</span>
                 </div>
               </div>
             </div>
@@ -165,7 +163,7 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="mt-4 px-5 py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-none hover:bg-emerald-700 transition-colors border border-emerald-700"
+                    className="mt-4 px-5 py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-none hover:bg-emerald-700 transition-colors border border-emerald-700 cursor-pointer"
                   >
                     {t.contactPage.sendAnotherBtn}
                   </button>
@@ -255,7 +253,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm rounded-none shadow-xs transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-50 border border-brand-600"
+                    className="w-full py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm rounded-none shadow-xs transition-all flex items-center justify-center gap-2 active:scale-98 disabled:opacity-50 border border-brand-600 cursor-pointer"
                   >
                     {loading ? (
                       <span>{t.contactPage.sendingBtn}</span>

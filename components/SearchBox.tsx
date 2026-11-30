@@ -60,12 +60,8 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
     setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1));
   };
 
-  const monthNames = [
-    'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-    'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
-  ];
-
-  const dayLabels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  const monthNames = t.calendar.months;
+  const dayLabels = t.calendar.days;
 
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
@@ -113,7 +109,7 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
           </span>
         </div>
         <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
-          Recherche directe de séjours
+          {t.hero.directSearchSub}
         </span>
       </div>
 
@@ -185,7 +181,7 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
         <div className="lg:col-span-2">
           <button
             type="submit"
-            className="w-full h-full min-h-[48px] bg-brand-500 hover:bg-brand-600 active:scale-98 text-white font-extrabold text-xs rounded-none shadow-md flex items-center justify-center gap-2 transition-all border border-brand-400/40"
+            className="w-full h-full min-h-[48px] bg-brand-500 hover:bg-brand-600 active:scale-98 text-white font-extrabold text-xs rounded-none shadow-md flex items-center justify-center gap-2 transition-all border border-brand-400/40 cursor-pointer"
           >
             <i className="fa-solid fa-magnifying-glass text-sm"></i>
             <span>{t.hero.searchBtn}</span>
@@ -198,7 +194,7 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
         <div
           role="dialog"
           aria-modal="false"
-          aria-label={activeCalendar === 'checkin' ? "Sélectionner la date d'arrivée" : "Sélectionner la date de départ"}
+          aria-label={activeCalendar === 'checkin' ? t.calendar.selectCheckIn : t.calendar.selectCheckOut}
           className="absolute left-0 right-0 sm:left-auto sm:right-12 top-full mt-3 z-50 bg-white rounded-none p-4 sm:p-5 shadow-2xl border border-slate-300 text-slate-900 w-full sm:w-88 animate-in fade-in slide-in-from-top-2 duration-200"
         >
           
@@ -207,14 +203,14 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
             <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
               <i className="fa-solid fa-calendar-days text-brand-500" aria-hidden="true"></i>
               <span>
-                {activeCalendar === 'checkin' ? 'Sélectionner la date d\'arrivée' : 'Sélectionner la date de départ'}
+                {activeCalendar === 'checkin' ? t.calendar.selectCheckIn : t.calendar.selectCheckOut}
               </span>
             </span>
             <button
               type="button"
               onClick={() => setActiveCalendar(null)}
-              className="w-10 h-10 flex items-center justify-center text-slate-600 hover:text-slate-900 rounded-none focus:outline-none focus:ring-1 focus:ring-slate-400"
-              aria-label="Fermer le calendrier"
+              className="w-10 h-10 flex items-center justify-center text-slate-600 hover:text-slate-900 rounded-none focus:outline-none focus:ring-1 focus:ring-slate-400 cursor-pointer"
+              aria-label={t.calendar.close}
             >
               <i className="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
             </button>
@@ -225,8 +221,8 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
             <button
               type="button"
               onClick={prevMonth}
-              className="w-10 h-10 rounded-none hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors border border-slate-200"
-              aria-label="Mois précédent"
+              className="w-10 h-10 rounded-none hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors border border-slate-200 cursor-pointer"
+              aria-label={t.calendar.prevMonth}
             >
               <i className="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
             </button>
@@ -236,8 +232,8 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
             <button
               type="button"
               onClick={nextMonth}
-              className="w-10 h-10 rounded-none hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors border border-slate-200"
-              aria-label="Mois suivant"
+              className="w-10 h-10 rounded-none hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors border border-slate-200 cursor-pointer"
+              aria-label={t.calendar.nextMonth}
             >
               <i className="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
             </button>
@@ -268,15 +264,15 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
               const isCheckOut = dateStr === checkOut;
               const isInRange = checkIn && checkOut && dateStr > checkIn && dateStr < checkOut;
 
-              let cellStyle = 'hover:bg-slate-100 text-slate-700 font-semibold border border-transparent';
+              let cellStyle = 'hover:bg-slate-100 text-slate-700 font-semibold border border-transparent cursor-pointer';
               if (isPast) {
                 cellStyle = 'text-slate-300 cursor-not-allowed';
               } else if (isCheckIn) {
-                cellStyle = 'bg-brand-500 text-white font-bold shadow-xs';
+                cellStyle = 'bg-brand-500 text-white font-bold shadow-xs cursor-pointer';
               } else if (isCheckOut) {
-                cellStyle = 'bg-brand-600 text-white font-bold shadow-xs';
+                cellStyle = 'bg-brand-600 text-white font-bold shadow-xs cursor-pointer';
               } else if (isInRange) {
-                cellStyle = 'bg-brand-50 text-brand-700 font-bold';
+                cellStyle = 'bg-brand-50 text-brand-700 font-bold cursor-pointer';
               }
 
               return (
@@ -301,16 +297,16 @@ export const SearchBox: React.FC<{ initialDestination?: string }> = ({ initialDe
                 setCheckIn('');
                 setCheckOut('');
               }}
-              className="text-slate-600 hover:text-slate-900 font-bold min-h-[40px] flex items-center px-2"
+              className="text-slate-600 hover:text-slate-900 font-bold min-h-[40px] flex items-center px-2 cursor-pointer"
             >
-              Effacer les dates
+              {t.calendar.clearDates}
             </button>
             <button
               type="button"
               onClick={() => setActiveCalendar(null)}
-              className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-none min-h-[40px] flex items-center"
+              className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-none min-h-[40px] flex items-center cursor-pointer"
             >
-              Valider
+              {t.calendar.validate}
             </button>
           </div>
 

@@ -6,7 +6,7 @@ import { useLanguage } from './LanguageContext';
 import { fetchEquipements, EquipementData } from '@/lib/api';
 
 export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onCloseMobile }) => {
-  const { t } = useLanguage();
+  const { t, localizeAmenity } = useLanguage();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -75,7 +75,7 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
         </div>
         <button
           onClick={handleReset}
-          className="text-xs text-slate-500 hover:text-brand-500 flex items-center gap-1 transition-colors font-semibold"
+          className="text-xs text-slate-500 hover:text-brand-500 flex items-center gap-1 transition-colors font-semibold cursor-pointer"
         >
           <i className="fa-solid fa-rotate-left text-[11px]"></i>
           <span>{t.catalog.resetFilters}</span>
@@ -91,7 +91,7 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
           id="filter-city"
           value={selectedCity}
           onChange={(e) => setSelectedCity(e.target.value)}
-          className="w-full bg-slate-50 border border-slate-300 rounded-none p-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-brand-500"
+          className="w-full bg-slate-50 border border-slate-300 rounded-none p-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-brand-500 cursor-pointer"
         >
           <option value="">{t.catalog.allCities}</option>
           <option value="Douala">Douala</option>
@@ -108,22 +108,22 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
         </legend>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label htmlFor="filter-min-price" className="sr-only">Prix minimum en XAF</label>
+            <label htmlFor="filter-min-price" className="sr-only">{t.catalog.minPricePlaceholder}</label>
             <input
               id="filter-min-price"
               type="number"
-              placeholder="Min (XAF)"
+              placeholder={t.catalog.minPricePlaceholder}
               value={minPrice}
               onChange={(e) => setMinPrice(e.target.value)}
               className="w-full bg-slate-50 border border-slate-300 rounded-none p-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-brand-500"
             />
           </div>
           <div>
-            <label htmlFor="filter-max-price" className="sr-only">Prix maximum en XAF</label>
+            <label htmlFor="filter-max-price" className="sr-only">{t.catalog.maxPricePlaceholder}</label>
             <input
               id="filter-max-price"
               type="number"
-              placeholder="Max (XAF)"
+              placeholder={t.catalog.maxPricePlaceholder}
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
               className="w-full bg-slate-50 border border-slate-300 rounded-none p-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-brand-500"
@@ -135,7 +135,7 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
       {/* Property Type Filter */}
       <fieldset className="space-y-2 border-none p-0 m-0">
         <legend className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-          Type de bien
+          {t.catalog.propertyTypeLabel}
         </legend>
         <div className="space-y-2 text-xs">
           {['HOTEL', 'APPARTEMENT', 'STUDIO', 'RESIDENCE', 'VILLA', 'AUBERGE'].map((typeKey) => {
@@ -148,7 +148,7 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
                   name="property_type"
                   checked={selectedType === typeKey}
                   onChange={() => setSelectedType(typeKey)}
-                  className="rounded-none text-brand-500 focus:ring-brand-500"
+                  className="rounded-none text-brand-500 focus:ring-brand-500 cursor-pointer"
                 />
                 <span>{t.propertyTypes[typeKey as keyof typeof t.propertyTypes] || typeKey}</span>
               </label>
@@ -157,7 +157,7 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
         </div>
       </fieldset>
 
-      {/* Dynamic Equipment Checkboxes from Backend API */}
+      {/* Dynamic Equipment Checkboxes with Automatic Localization */}
       {equipments.length > 0 && (
         <fieldset className="space-y-2 pt-2 border-t border-slate-200 border-x-0 border-b-0 p-0 m-0">
           <legend className="text-xs font-bold text-slate-700 uppercase tracking-wider">
@@ -166,6 +166,7 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
           <div className="space-y-2 text-xs max-h-40 overflow-y-auto">
             {equipments.map((eq) => {
               const equipId = `filter-equip-${eq.id}`;
+              const localizedName = localizeAmenity(eq.slug, eq.nom);
               return (
                 <label key={eq.id} htmlFor={equipId} className="flex items-center gap-2 cursor-pointer text-slate-700 hover:text-slate-900 font-medium">
                   <input
@@ -173,9 +174,9 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
                     type="checkbox"
                     checked={selectedEquips.includes(eq.slug)}
                     onChange={() => handleToggleEquip(eq.slug)}
-                    className="rounded-none text-brand-500 focus:ring-brand-500"
+                    className="rounded-none text-brand-500 focus:ring-brand-500 cursor-pointer"
                   />
-                  <span>{eq.nom}</span>
+                  <span>{localizedName}</span>
                 </label>
               );
             })}
@@ -185,10 +186,11 @@ export const FiltersPanel: React.FC<{ onCloseMobile?: () => void }> = ({ onClose
 
       {/* Submit Filter Button (Square) */}
       <button
+        type="button"
         onClick={applyFilters}
-        className="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs rounded-none shadow-xs transition-all border border-brand-600"
+        className="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs rounded-none shadow-xs transition-all border border-brand-600 cursor-pointer"
       >
-        Appliquer les filtres
+        {t.catalog.applyFilters}
       </button>
     </aside>
   );

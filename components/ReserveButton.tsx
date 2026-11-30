@@ -121,13 +121,15 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
 
   const currentPaymentLabel = paymentLabels[paymentMethod]?.[locale] || paymentMethod;
 
+  const guestUnit = numberOfNights > 1 ? t.detail.nights : t.detail.night;
+
   const whatsappMessage = encodeURIComponent(
-    `Bonjour FeelToHome, je souhaite réserver le logement "${propertyName}".\n` +
-    `• Dates : Du ${checkIn} au ${checkOut} (${numberOfNights} nuit${numberOfNights > 1 ? 's' : ''})\n` +
-    `• Tarif : ${formattedPricePerNight} ${currency}/nuit\n` +
-    `• Montant total à payer : ${formattedTotal} ${currency}\n` +
-    `• Voyageurs : ${guests} personne(s)\n` +
-    `• Mode de paiement : ${currentPaymentLabel}`
+    `FeelToHome: ${propertyName}\n` +
+    `• ${t.hero.checkIn} / ${t.hero.checkOut} : ${checkIn} -> ${checkOut} (${numberOfNights} ${guestUnit})\n` +
+    `• ${t.detail.ratePerNight} ${formattedPricePerNight} ${currency}\n` +
+    `• ${t.detail.totalAmount} ${formattedTotal} ${currency}\n` +
+    `• ${t.hero.guests} : ${guests}\n` +
+    `• ${t.detail.paymentMethod} : ${currentPaymentLabel}`
   );
 
   const whatsappUrl = `https://wa.me/237696580487?text=${whatsappMessage}`;
@@ -165,7 +167,7 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
             <div className="bg-slate-900 text-white p-5 flex items-center justify-between border-b border-slate-800">
               <div>
                 <span className="text-[10px] uppercase font-bold text-brand-400 tracking-wider">
-                  {locale === 'fr' ? 'Réservation Directe' : locale === 'en' ? 'Direct Booking' : 'Direktbuchung'}
+                  {t.detail.directBooking}
                 </span>
                 <h3 id="reserve-modal-title" className="text-base font-extrabold truncate max-w-xs">{propertyName}</h3>
               </div>
@@ -173,13 +175,7 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
                 ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
-                aria-label={
-                  locale === 'fr'
-                    ? 'Fermer la fenêtre de réservation'
-                    : locale === 'en'
-                    ? 'Close booking dialog'
-                    : 'Buchungsfenster schließen'
-                }
+                aria-label={t.calendar.close}
                 className="w-8 h-8 rounded-none bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-white"
               >
                 <i className="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
@@ -193,7 +189,7 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
               {formattedPricePerNight && (
                 <div className="bg-slate-50 p-3.5 rounded-none border border-slate-200 flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-600">
-                    {locale === 'fr' ? 'Tarif par nuit :' : locale === 'en' ? 'Price per night:' : 'Preis pro Nacht:'}
+                    {t.detail.ratePerNight}
                   </span>
                   <span className="text-sm font-black text-brand-600">
                     {formattedPricePerNight} {currency}
@@ -251,9 +247,9 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
               {/* Payment Option Selector */}
               <fieldset className="border-none p-0 m-0 space-y-2">
                 <legend className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                  {locale === 'fr' ? 'Mode de paiement' : locale === 'en' ? 'Payment method' : 'Zahlungsmethode'}
+                  {t.detail.paymentMethod}
                 </legend>
-                <div role="radiogroup" aria-label={locale === 'fr' ? 'Mode de paiement' : 'Payment method'} className="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <div role="radiogroup" aria-label={t.detail.paymentMethod} className="grid grid-cols-2 gap-2 text-xs font-semibold">
                   <button
                     type="button"
                     role="radio"
@@ -296,7 +292,7 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
                     }`}
                   >
                     <i className="fa-solid fa-credit-card text-xs" aria-hidden="true"></i>
-                    <span>Carte Bancaire</span>
+                    <span>{t.footer.bankCard}</span>
                   </button>
 
                   <button
@@ -311,7 +307,7 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
                     }`}
                   >
                     <i className="fa-solid fa-money-bill-wave text-xs" aria-hidden="true"></i>
-                    <span>Cash (Arrivée)</span>
+                    <span>{t.footer.cashArrival}</span>
                   </button>
                 </div>
               </fieldset>
@@ -321,11 +317,7 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
                 <div className="bg-brand-50/80 p-4 border-2 border-brand-500/80 rounded-none space-y-1.5 shadow-xs">
                   <div className="flex items-center justify-between text-xs text-slate-700 font-semibold">
                     <span>
-                      {locale === 'fr'
-                        ? `Durée du séjour (${numberOfNights} nuit${numberOfNights > 1 ? 's' : ''}) :`
-                        : locale === 'en'
-                        ? `Duration (${numberOfNights} night${numberOfNights > 1 ? 's' : ''}):`
-                        : `Dauer (${numberOfNights} Nacht/Nächte):`}
+                      {t.detail.stayDuration} ({numberOfNights} {guestUnit}) :
                     </span>
                     <span className="font-bold text-slate-900">
                       {formattedPricePerNight} {currency} × {numberOfNights}
@@ -333,11 +325,7 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
                   </div>
                   <div className="flex items-center justify-between text-sm font-extrabold text-brand-600 pt-2 border-t border-brand-200">
                     <span className="uppercase tracking-wider text-xs">
-                      {locale === 'fr'
-                        ? 'Montant total à payer :'
-                        : locale === 'en'
-                        ? 'Total amount to pay:'
-                        : 'Zu zahlender Gesamtbetrag:'}
+                      {t.detail.totalAmount}
                     </span>
                     <span className="text-xl font-black text-brand-600">
                       {formattedTotal} {currency}
@@ -352,25 +340,21 @@ export const ReserveButton: React.FC<ReserveButtonProps> = ({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-none shadow-xs transition-all flex items-center justify-center gap-2 border border-emerald-700"
+                  className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-none shadow-xs transition-all flex items-center justify-center gap-2 border border-emerald-700 cursor-pointer"
                 >
                   <i className="fa-brands fa-whatsapp text-lg"></i>
                   <span>
-                    {locale === 'fr'
-                      ? `Envoyer ma réservation via WhatsApp (${formattedTotal} ${currency})`
-                      : locale === 'en'
-                      ? `Send booking via WhatsApp (${formattedTotal} ${currency})`
-                      : `Buchung via WhatsApp senden (${formattedTotal} ${currency})`}
+                    {t.detail.sendWhatsapp} ({formattedTotal} {currency})
                   </span>
                 </a>
 
                 <a
                   href="tel:+237696580487"
-                  className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-none transition-all flex items-center justify-center gap-2 border border-slate-900"
+                  className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-none transition-all flex items-center justify-center gap-2 border border-slate-900 cursor-pointer"
                 >
                   <i className="fa-solid fa-phone text-xs"></i>
                   <span>
-                    {locale === 'fr' ? 'Appeler le Service Client (+237 696 58 04 87)' : locale === 'en' ? 'Call Customer Service (+237 696 58 04 87)' : 'Kundenservice anrufen (+237 696 58 04 87)'}
+                    {t.detail.callService}
                   </span>
                 </a>
               </div>

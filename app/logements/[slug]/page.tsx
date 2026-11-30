@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState, use } from 'react';
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { fetchLogementBySlug, LogementData } from '@/lib/api';
 import { PropertyGallery } from '@/components/PropertyGallery';
@@ -12,17 +11,17 @@ import { useFavorites } from '@/components/FavoritesContext';
 
 export default function LogementDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
-  const { locale, t } = useLanguage();
+  const { t, localizeListing } = useLanguage();
   const { isSaved, toggleFavorite } = useFavorites();
 
-  const [logement, setLogement] = useState<LogementData | null>(null);
+  const [rawLogement, setRawLogement] = useState<LogementData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     fetchLogementBySlug(slug)
       .then((data) => {
-        if (data) setLogement(data);
+        if (data) setRawLogement(data);
         else setError(true);
       })
       .catch(() => setError(true))
@@ -38,7 +37,7 @@ export default function LogementDetailPage({ params }: { params: Promise<{ slug:
     );
   }
 
-  if (error || !logement) {
+  if (error || !rawLogement) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center space-y-4">
         <h2 className="text-xl font-bold text-slate-900">{t.detail.notFoundTitle}</h2>
@@ -50,10 +49,11 @@ export default function LogementDetailPage({ params }: { params: Promise<{ slug:
     );
   }
 
+  const logement = localizeListing(rawLogement);
   const saved = isSaved(logement.slug);
   const numericPrice = typeof logement.prix_par_nuit === 'number'
     ? logement.prix_par_nuit
-    : parseFloat(logement.prix_par_nuit);
+    : parseFloat(String(logement.prix_par_nuit));
 
   const displayType = t.propertyTypes[logement.type as keyof typeof t.propertyTypes] || logement.type_display || logement.type;
 
@@ -73,19 +73,15 @@ export default function LogementDetailPage({ params }: { params: Promise<{ slug:
         <button
           type="button"
           onClick={() => toggleFavorite(logement.slug)}
-          className={`inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-none border shadow-xs transition-all ${
+          className={`inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-none border shadow-xs transition-all cursor-pointer ${
             saved
               ? 'bg-red-50 text-red-600 border-red-200 hover:bg-red-100'
               : 'bg-white text-slate-700 border-slate-300 hover:text-red-500 hover:border-slate-400'
           }`}
-          aria-label={saved ? "Retirer des favoris" : "Ajouter aux favoris"}
+          aria-label={saved ? t.detail.removeFromFavorites : t.detail.addToFavorites}
         >
           <i className={`${saved ? 'fa-solid text-red-500' : 'fa-regular text-slate-600'} fa-heart text-sm`}></i>
-          <span>
-            {saved
-              ? (locale === 'fr' ? 'Enregistré' : locale === 'en' ? 'Saved' : 'Gespeichert')
-              : (locale === 'fr' ? 'Enregistrer' : locale === 'en' ? 'Save' : 'Speichern')}
-          </span>
+          <span>{saved ? t.detail.saved : t.detail.save}</span>
         </button>
       </div>
 
@@ -123,22 +119,22 @@ export default function LogementDetailPage({ params }: { params: Promise<{ slug:
             <div className="space-y-1">
               <i className="fa-solid fa-users text-brand-500 text-lg mx-auto block" aria-hidden="true"></i>
               <div className="text-sm font-bold text-slate-900">{logement.capacite} {t.detail.capacity}</div>
-              <div className="text-[10px] text-slate-600 uppercase font-bold tracking-wider">Capacité</div>
+              <div className="text-[10px] text-slate-600 uppercase font-bold tracking-wider">{t.detail.capacityLabel}</div>
             </div>
             <div className="space-y-1">
               <i className="fa-solid fa-bed text-brand-500 text-lg mx-auto block" aria-hidden="true"></i>
               <div className="text-sm font-bold text-slate-900">{logement.nombre_chambres} {t.detail.bedrooms}</div>
-              <div className="text-[10px] text-slate-600 uppercase font-bold tracking-wider">Chambres</div>
+              <div className="text-[10px] text-slate-600 uppercase font-bold tracking-wider">{t.detail.bedroomsLabel}</div>
             </div>
             <div className="space-y-1">
               <i className="fa-solid fa-bed text-brand-500 text-lg mx-auto block" aria-hidden="true"></i>
               <div className="text-sm font-bold text-slate-900">{logement.nombre_lits} {t.detail.beds}</div>
-              <div className="text-[10px] text-slate-600 uppercase font-bold tracking-wider">Couchages</div>
+              <div className="text-[10px] text-slate-600 uppercase font-bold tracking-wider">{t.detail.bedsLabel}</div>
             </div>
             <div className="space-y-1">
               <i className="fa-solid fa-bath text-brand-500 text-lg mx-auto block" aria-hidden="true"></i>
               <div className="text-sm font-bold text-slate-900">{logement.nombre_salles_bain} {t.detail.bathrooms}</div>
-              <div className="text-[10px] text-slate-600 uppercase font-bold tracking-wider">Salles de bain</div>
+              <div className="text-[10px] text-slate-600 uppercase font-bold tracking-wider">{t.detail.bathroomsLabel}</div>
             </div>
           </div>
 

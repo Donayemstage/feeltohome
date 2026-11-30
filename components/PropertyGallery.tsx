@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { PhotoData, formatImageUrl } from '@/lib/api';
+import { useLanguage } from './LanguageContext';
 
 interface GalleryProps {
   photos: PhotoData[];
@@ -10,6 +11,7 @@ interface GalleryProps {
 }
 
 export const PropertyGallery: React.FC<GalleryProps> = ({ photos, propertyName }) => {
+  const { t } = useLanguage();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -45,7 +47,7 @@ export const PropertyGallery: React.FC<GalleryProps> = ({ photos, propertyName }
       <div className="relative h-64 sm:h-96 w-full bg-slate-900 rounded-none overflow-hidden shadow-xs group border border-slate-300">
         <Image
           src={photoUrls[selectedIndex] || fallbackUrl}
-          alt={`${propertyName} - Photo ${selectedIndex + 1}`}
+          alt={`${propertyName} - ${selectedIndex + 1}`}
           fill
           priority={selectedIndex === 0}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 1200px"
@@ -58,15 +60,15 @@ export const PropertyGallery: React.FC<GalleryProps> = ({ photos, propertyName }
           <>
             <button
               onClick={(e) => { e.stopPropagation(); handlePrev(); }}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-none bg-white/90 backdrop-blur-md text-slate-800 flex items-center justify-center hover:bg-white transition-colors shadow-xs border border-slate-300"
-              aria-label="Photo précédente"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-none bg-white/90 backdrop-blur-md text-slate-800 flex items-center justify-center hover:bg-white transition-colors shadow-xs border border-slate-300 cursor-pointer"
+              aria-label={t.detail.prevPhoto}
             >
               <i className="fa-solid fa-chevron-left text-xs"></i>
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); handleNext(); }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-none bg-white/90 backdrop-blur-md text-slate-800 flex items-center justify-center hover:bg-white transition-colors shadow-xs border border-slate-300"
-              aria-label="Photo suivante"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-none bg-white/90 backdrop-blur-md text-slate-800 flex items-center justify-center hover:bg-white transition-colors shadow-xs border border-slate-300 cursor-pointer"
+              aria-label={t.detail.nextPhoto}
             >
               <i className="fa-solid fa-chevron-right text-xs"></i>
             </button>
@@ -87,13 +89,13 @@ export const PropertyGallery: React.FC<GalleryProps> = ({ photos, propertyName }
             <button
               key={idx}
               onClick={() => setSelectedIndex(idx)}
-              className={`relative w-20 h-14 rounded-none overflow-hidden shrink-0 border-2 transition-all ${
+              className={`relative w-20 h-14 rounded-none overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                 selectedIndex === idx ? 'border-brand-500 shadow-xs' : 'border-slate-200 opacity-70 hover:opacity-100'
               }`}
             >
               <Image
                 src={url}
-                alt={`Vignette ${idx + 1}`}
+                alt={`Photo ${idx + 1}`}
                 fill
                 sizes="80px"
                 className="object-cover"
@@ -108,8 +110,8 @@ export const PropertyGallery: React.FC<GalleryProps> = ({ photos, propertyName }
         <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
           <button
             onClick={() => setIsLightboxOpen(false)}
-            className="absolute top-4 right-4 w-10 h-10 rounded-none bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-colors border border-white/20"
-            aria-label="Fermer la galerie"
+            className="absolute top-4 right-4 w-10 h-10 rounded-none bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-colors border border-white/20 cursor-pointer"
+            aria-label={t.detail.closeGallery}
           >
             <i className="fa-solid fa-xmark text-lg"></i>
           </button>
@@ -117,7 +119,7 @@ export const PropertyGallery: React.FC<GalleryProps> = ({ photos, propertyName }
           <div className="relative max-w-5xl max-h-[85vh] w-full flex items-center justify-center">
             <img
               src={photoUrls[selectedIndex]}
-              alt={`${propertyName} grand format`}
+              alt={`${propertyName} - ${selectedIndex + 1}`}
               className="max-w-full max-h-[80vh] object-contain rounded-none shadow-2xl"
             />
 
@@ -125,13 +127,15 @@ export const PropertyGallery: React.FC<GalleryProps> = ({ photos, propertyName }
               <>
                 <button
                   onClick={handlePrev}
-                  className="absolute left-2 w-11 h-11 rounded-none bg-white/15 text-white hover:bg-white/30 flex items-center justify-center transition-colors border border-white/20"
+                  className="absolute left-2 w-11 h-11 rounded-none bg-white/15 text-white hover:bg-white/30 flex items-center justify-center transition-colors border border-white/20 cursor-pointer"
+                  aria-label={t.detail.prevPhoto}
                 >
                   <i className="fa-solid fa-chevron-left text-base"></i>
                 </button>
                 <button
                   onClick={handleNext}
-                  className="absolute right-2 w-11 h-11 rounded-none bg-white/15 text-white hover:bg-white/30 flex items-center justify-center transition-colors border border-white/20"
+                  className="absolute right-2 w-11 h-11 rounded-none bg-white/15 text-white hover:bg-white/30 flex items-center justify-center transition-colors border border-white/20 cursor-pointer"
+                  aria-label={t.detail.nextPhoto}
                 >
                   <i className="fa-solid fa-chevron-right text-base"></i>
                 </button>

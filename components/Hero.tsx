@@ -29,7 +29,7 @@ export const Hero: React.FC = () => {
           {/* Reassurance Badge */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-slate-900/60 backdrop-blur-md border border-white/20 text-white text-xs font-semibold shadow-xs">
             <i className="fa-solid fa-circle-check text-emerald-400 text-xs shrink-0"></i>
-            <span>Des logements de standing au Cameroun</span>
+            <span>{t.hero.badge}</span>
           </div>
 
           {/* Slogan H1 */}

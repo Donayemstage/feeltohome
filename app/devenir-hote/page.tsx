@@ -123,7 +123,7 @@ export default function DevenirHotePage() {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-bold text-slate-800">
                   <span>{t.devenirHotePage.nightsLabel}</span>
-                  <span className="text-brand-600 font-extrabold">{estimatedNights} nuits</span>
+                  <span className="text-brand-600 font-extrabold">{estimatedNights} {t.devenirHotePage.nightsCount}</span>
                 </div>
                 <input
                   type="range"
@@ -165,18 +165,18 @@ export default function DevenirHotePage() {
               <div className="w-14 h-14 bg-emerald-500 text-white rounded-none flex items-center justify-center mx-auto shadow-xs">
                 <i className="fa-solid fa-check text-2xl"></i>
               </div>
-              <h3 className="text-xl font-extrabold text-emerald-900">Demande de Partenariat Transmise avec Succès !</h3>
+              <h3 className="text-xl font-extrabold text-emerald-900">{t.devenirHotePage.successHostTitle}</h3>
               <p className="text-xs text-emerald-800 leading-relaxed max-w-lg mx-auto font-medium">
-                Merci <strong>{hostForm.nom || 'Cher Partenaire'}</strong> ! Votre candidature pour votre bien à <strong>{hostForm.ville} ({hostForm.quartier || 'Quartier'})</strong> a bien été enregistrée dans notre système.
+                {t.devenirHotePage.successHostDesc}
               </p>
               <div className="bg-white p-4 border border-emerald-200 text-left text-xs text-slate-700 space-y-2">
                 <div className="font-bold text-slate-900 flex items-center gap-2">
                   <i className="fa-solid fa-user-gear text-brand-600"></i>
-                  <span>Activation de votre Espace Hôte Partenaire :</span>
+                  <span>{t.devenirHotePage.activationTitle}</span>
                 </div>
                 <p className="text-slate-600">
-                  1. Un conseiller <strong>FeelToHome</strong> vérifie vos coordonnées (contact direct sous 24h au <strong>{hostForm.telephone}</strong>).<br />
-                  2. Une fois votre compte validé, vous accédez à votre <strong>Tableau de Bord Propriétaire personnel</strong> pour ajouter, modifier vos photos et suivre vos réservations en temps réel.
+                  {t.devenirHotePage.advisorStep}<br />
+                  {t.devenirHotePage.dashboardStep}
                 </p>
               </div>
             </div>
@@ -278,7 +278,7 @@ export default function DevenirHotePage() {
 
               <button
                 type="submit"
-                className="w-full py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm rounded-none shadow-xs transition-all flex items-center justify-center gap-2 border border-brand-600 active:scale-98"
+                className="w-full py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm rounded-none shadow-xs transition-all flex items-center justify-center gap-2 border border-brand-600 active:scale-98 cursor-pointer"
               >
                 <i className="fa-solid fa-house-medical text-sm"></i>
                 <span>{t.devenirHotePage.submitHostBtn}</span>

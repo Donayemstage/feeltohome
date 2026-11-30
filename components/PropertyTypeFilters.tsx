@@ -33,7 +33,7 @@ export const PropertyTypeFilters: React.FC = () => {
   return (
     <section className="flex flex-col gap-3 py-2">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold text-slate-900">Types de séjours</h2>
+        <h2 className="text-base font-bold text-slate-900">{t.catalog.stayTypesTitle}</h2>
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -46,8 +46,9 @@ export const PropertyTypeFilters: React.FC = () => {
           return (
             <button
               key={cat.key}
+              type="button"
               onClick={() => handleSelectType(cat.key)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-none text-xs font-semibold shrink-0 transition-all active:scale-95 border ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-none text-xs font-semibold shrink-0 transition-all active:scale-95 border cursor-pointer ${
                 isActive
                   ? 'bg-brand-500 text-white border-brand-600 shadow-xs'
                   : 'bg-white text-slate-700 hover:bg-slate-100 border-slate-300'
